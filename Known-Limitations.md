@@ -1,0 +1,1 @@
+This page will detail known limitations in the kinds of JSON Superstudio supports, as well as limitations in ActiveRecord support.
