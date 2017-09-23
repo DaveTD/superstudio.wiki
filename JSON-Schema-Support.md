@@ -1,0 +1,1 @@
+This section will detail which parts of JSON Schema are supported by Superstudio.
