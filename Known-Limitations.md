@@ -1,7 +1,36 @@
 # Known Limitations
 ## Subset of JSON supported by Superstudio
-JSON limitations will be included here.
+There are a few things that you can do with JSON that aren't supported in Superstudio. There is no requirement in the JSON specification that says you can't make an array like this:
+```JSON
+"address_data": [1600, "Pennsylvania", "Avenue", "NW", "Washington"]
+```
+You may even find JSON Schemas that encourage this kind of JSON. It is, however, a pretty bad idea to pass data like this. To a human reading that array, it's quite clear that we're looking at an address. A person can fill in the blanks about what each part of the array means, and we can look at that and think:
+```JSON
+{
+  "address": {
+    "number": 1600,
+    "street_name": "Pennsylvania",
+    "street_type": "Avenue",
+    "street_type2": "NW",
+    "state": "Washington"
+  }
+}
+```
+But if that's what is being described, that's the way it should be expressed. Imagine, for a second, if the data had come back like this:
+```JSON
+"address_data": [68003, "Nebraska", "Street", "NE", "Nebraska"]
+```
+It's now less clear what this address data is - is it 68003 Nebraska Street NE, Nebraska? It might be, but `NE` could be the abbreviation for Nebraska instead of a secondary street description, we don't know which of the `Nebraska`s is the state or which is the street name, or possibly if this data intentionally lists two US states, or if that first number is a street number or a zipcode (68003 is also the zipcode for Ashland, Nebraska). 
 
+Because we can't tell what each piece is, **the Superstudio gem will only generate arrays where every item in the array is the same** (the same type of object or the same kind of value).
+
+Superstudio also restricts the order in which data appears. **All data will appear in this order**:
+1. Single values
+2. Single objects
+3. Value arrays
+4. Object arrays
+
+This is caused by the way the struct is built in the background. The struct itself doesn't have any concept of the order in which the JSON is being built, and the function that builds the final JSON recursively writes the results for each object in that order.
 
 
 ***
